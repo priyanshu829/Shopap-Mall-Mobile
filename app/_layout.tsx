@@ -1,29 +1,90 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React, { useEffect, useState } from 'react';
+import { useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PaperProvider } from 'react-native-paper';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Provider, useDispatch, useSelector } from 'react-redux';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { hydrateTheme } from '@/redux/slice/themeSlice';
+import { RootState, store } from '@/redux/store';
+import { darkTheme, lightTheme } from '@/theme/theme';
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+// -------------------
+//  Inner UI - This is the main APP/UI setup part.
+// -------------------
+function RootLayoutInner() {
+  const systemColorScheme = useColorScheme();
+  const themeMode = useSelector((state: RootState) => state.theme.themeMode);
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
+  const isDark =
+    themeMode === 'dark' ||
+    (themeMode === 'system' && systemColorScheme === 'dark');
+
+  const theme = isDark ? darkTheme : lightTheme;
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <PaperProvider
+          theme={theme}
+          settings={{
+            icon: (props) => <MaterialCommunityIcons {...props} />,
+          }}
+        >
+          <Stack
+          screenOptions={{
+              headerTitle: "Shopap",
+        headerStyle: { backgroundColor: theme.colors.surface },
+        headerTintColor: theme.colors.primary,
+          }}
+          >
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="+not-found" />
+            <Stack.Screen name='select-location'/>
+          </Stack>
+        </PaperProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+// -------------------
+//  Hydration Wrapper - This part makes sure the app remembers the theme from storage when you reopen it.
+// -------------------
+function RootLayoutWithHydration() {
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const storedMode = await AsyncStorage.getItem('themeMode');
+        if (storedMode) {
+          dispatch(hydrateTheme(storedMode as any));
+        }
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [dispatch]);
+
+  if (loading) {
+    return null; // could render splash or loader
+  }
+
+  return <RootLayoutInner />;
+}
+
+// -------------------
+//  Root Export - This is the root entry that connects Redux with app.
+// -------------------
+export default function Main() {
+  return (
+    <Provider store={store}>
+      <RootLayoutWithHydration />
+    </Provider>
   );
 }
