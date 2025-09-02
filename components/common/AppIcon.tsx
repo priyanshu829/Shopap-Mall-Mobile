@@ -37,3 +37,4 @@ export const AppIcon: React.FC<AppIconProps> = ({
 };
 
 export { ICON_SIZES };
+

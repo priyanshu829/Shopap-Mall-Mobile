@@ -4,6 +4,7 @@ interface Store {
   id: string;
   store_name: string;
   business_name: string;
+  store_domain: string;
   description: string;
   store_type: string;
   product_categories: string[] | null;

@@ -40,6 +40,7 @@ export const ICONS = {
   CATEGORIES: 'shape', 
   DOCUMENT: 'file-document',
   LOCK:'shield-lock',
+  STAR: 'star',
   
   // Communication
   MESSAGE: 'message',
@@ -47,6 +48,9 @@ export const ICONS = {
   EMAIL: 'email',
   NOTIFICATION: 'bell',
   NOTIFICATION_OFF: 'bell-off',
+  WIFI: 'wifi',
+  WHATSAPP: 'whatsapp',
+  SEARCH_STORE:'store-search',
   
   // Status
   CHECK: 'check',
@@ -61,7 +65,10 @@ export const ICONS = {
   CALENDAR: 'calendar',
   CLOCK: 'clock',
   LOCATION: 'map-marker',
-  CURRENT_LOCATION: 'crosshairs-gps'
+  CURRENT_LOCATION: 'crosshairs-gps',
+  STORE: 'storefront-outline',
+  CAR: 'car-outline',
+  FLASH: 'flash-outline'
 } as const;
 
 export type IconName = keyof typeof ICONS;

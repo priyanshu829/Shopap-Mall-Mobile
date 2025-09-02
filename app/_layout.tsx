@@ -35,15 +35,16 @@ function RootLayoutInner() {
           }}
         >
           <Stack
-          screenOptions={{
-              headerTitle: "Shopap",
-        headerStyle: { backgroundColor: theme.colors.surface },
-        headerTintColor: theme.colors.primary,
+            screenOptions={{
+            headerTitle: "Shopap",
+            headerStyle: { backgroundColor: theme.colors.surface },
+            headerTintColor: theme.colors.primary,
           }}
           >
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="+not-found" />
-            <Stack.Screen name='select-location'/>
+            <Stack.Screen name='select-location' />
+            <Stack.Screen name="store/[id]" />
           </Stack>
         </PaperProvider>
       </SafeAreaProvider>

@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import { AppIcon } from './common';
-import ThemeSwitcher from './common/themeSwitcher';
+import ThemeSwitcher from './common/ThemeSwitcher';
 
 type SidebarProps = {
   onClose: () => void;

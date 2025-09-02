@@ -1,5 +1,6 @@
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { RootState } from "@/redux/store";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   FlatList,
@@ -13,6 +14,7 @@ import { useSelector } from "react-redux";
 
 export default function StoresList() {
   const theme = useAppTheme();
+  const router = useRouter();  
   const { data: stores, loading } = useSelector(
     (state: RootState) => state.store
   );
@@ -42,6 +44,8 @@ export default function StoresList() {
     );
   }
 
+  
+
   // ✅ Show stores list
   return (
     <FlatList
@@ -60,6 +64,7 @@ export default function StoresList() {
               backgroundColor: theme.colors.surface,
             },
           ]}
+           onPress={() => router.push(`/store/${item.store_domain || item.id}`)}
         >
           <View style={[styles.row, { padding: theme.spacing.sm }]}>
             <Image source={{ uri: item.logo_url }} style={styles.image} />

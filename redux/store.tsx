@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+import appReducer from './slice/appSlice';
 import locationReducer from './slice/locationSlice';
 import storeReducer from './slice/storesSlice';
 import themeReducer from './slice/themeSlice';
@@ -7,7 +8,8 @@ export const store = configureStore({
   reducer: {
     theme: themeReducer,
     location: locationReducer,
-    store: storeReducer
+    store: storeReducer,
+    app: appReducer
   },
 });
 

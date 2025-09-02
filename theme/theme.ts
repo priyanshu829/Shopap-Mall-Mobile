@@ -15,6 +15,23 @@ export interface AppTheme extends MD3Theme {
     medium: number;
     large: number;
   };
+  semanticColors: {
+    success: string;
+    info: string;
+    warning: string;
+    error: string
+  };
+  utilityColors:{
+    verified: string;
+    notVerified: string;
+    online: string;
+    offline: string;
+    inStorePickup: string;
+    homeDelivery: string;
+    expressDelivery: string;
+    ratings: string;
+  };
+ categoryPalette: string[];
 }
 
 export const lightTheme: AppTheme = {
@@ -76,6 +93,30 @@ export const lightTheme: AppTheme = {
     medium: 8,
     large: 12,
   },
+semanticColors: {
+  success: '#4CAF50',
+  warning: '#FFC107',
+  error: '#F44336',
+  info: '#2196F3',
+},
+ utilityColors: {
+    verified: '#4CAF50',
+    notVerified: '#FF9800',
+    inStorePickup: '#81C784',
+    homeDelivery: '#64B5F6',
+    expressDelivery: '#FFB74D',
+    ratings: "#4CAF50",
+    online: '#2E7D32',   // green
+    offline: '#D32F2F',  // red
+  },
+  categoryPalette: [
+  '#4CAF50', // green
+  '#2196F3', // blue
+  '#FF9800', // orange
+  '#9C27B0', // purple
+  '#E91E63', // pink
+  '#009688', // teal
+] 
 };
 
 export const darkTheme: AppTheme = {
@@ -137,4 +178,29 @@ export const darkTheme: AppTheme = {
     medium: 8,
     large: 12,
   },
+  semanticColors: {
+  success: '#4CAF50',
+  warning: '#FFC107',
+  error: '#F44336',
+  info: '#2196F3',
+},
+ utilityColors: {
+    verified: '#4CAF50',
+    notVerified: '#FF9800',
+    online: '#2E7D32',   // green
+    offline: '#D32F2F',  // red
+    inStorePickup: '#81C784',
+    homeDelivery: '#64B5F6',
+    expressDelivery: '#FFB74D',
+    ratings: "#4CAF50",
+  },
+
+categoryPalette: [
+  '#4CAF50', // green
+  '#2196F3', // blue
+  '#FF9800', // orange
+  '#9C27B0', // purple
+  '#E91E63', // pink
+  '#009688', // teal
+]
 };

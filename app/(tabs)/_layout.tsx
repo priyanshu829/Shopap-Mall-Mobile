@@ -1,5 +1,5 @@
 import { AppIcon } from '@/components/common';
-import { useAppTheme, useSpacing } from '@/hooks/useAppTheme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { Tabs } from 'expo-router';
 import { useState } from 'react';
 import { Image, View } from 'react-native';
@@ -9,7 +9,7 @@ import Sidebar from '../../components/Sidebar'; // we will create this
 export default function TabLayout() {
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const theme = useAppTheme()
-  const spacing = useSpacing()
+  const {spacing} = theme;
 
   return (
     <>
@@ -28,7 +28,7 @@ export default function TabLayout() {
       <View
         style={
           { width: '100%', 
-            paddingHorizontal: spacing.sm, 
+            paddingLeft: spacing.sm, 
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center'
