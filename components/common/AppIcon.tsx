@@ -11,20 +11,20 @@ interface AppIconProps {
   style?: StyleProp<TextStyle>;
 }
 
-export const AppIcon: React.FC<AppIconProps> = ({ 
-  name, 
-  size = 'MEDIUM', 
-  color, 
+export const AppIcon: React.FC<AppIconProps> = ({
+  name,
+  size = 'MEDIUM',
+  color,
   style,
-  ...props 
+  ...props
 }) => {
   const theme = useTheme();
-  
+
   // Handle size prop - could be a key or direct number
-  const iconSize = typeof size === 'string' 
-    ? ICON_SIZES[size as IconSizeKey] 
+  const iconSize = typeof size === 'string'
+    ? ICON_SIZES[size as IconSizeKey]
     : size;
-  
+
   return (
     <MaterialCommunityIcons
       name={ICONS[name]}

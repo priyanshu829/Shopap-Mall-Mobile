@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   circle: {
     width: 60,
     height: 60,
-    borderRadius: 30,
+    borderRadius: 8,
     marginBottom: 6,
   },
   label: {

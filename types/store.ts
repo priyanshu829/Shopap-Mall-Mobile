@@ -1,28 +1,74 @@
-import { Address, Metadata } from './common'
-import { Currency } from './app'
+import { Metadata } from './common'
+// import { Currency } from './app'
 
-export interface StoreDetailsResponse {
+export interface SelectedStoreState {
+  store: StoreDetail | null
+  isLoading: boolean
+}
+
+export interface StoreDetail {
   id: string
   store_name: string
-  business_name: string
-  description: string
-  store_domain: string
-  store_type: StoreType
-  store_online: boolean
-  store_verified: boolean
-  kyb_verified: boolean
-  store_settings: StoreSettings
-  contact_info: ContactInfo
-  currency: Currency
-  locations: Address[]
-  store_rating: number
   product_categories: string[]
   service_categories: string[]
-  pricing_plan: number
-  available_modules: string[]
-  plan_limits: PlanLimits
+  store_domain: string
+  store_type: string
+  store_online: boolean
+  store_verified: boolean
+  locations: StoreLocation[]
+  store_settings: StoreSettings
+  contact_info: ContactInfo
+  store_rating: number
+  selected_location_id?: string
+}
+
+export interface StoreLocation {
+  id: string
+  store_id: string
+  type: 'head_office' | 'branch' | 'warehouse'
+  name: string
+  formatted_address: string
+  street1: string
+  street2: string
+  city: string
+  state: string
+  postal_code: string
+  country: string
+  landmark: string
+  latitude: number
+  longitude: number
+  placeId: string
+  rating: number
+  userRatingsTotal: number
+  contact_info: ContactInfo
+  is_active: boolean
+  is_default: boolean
+  tags: string[] | null
   metadata: Metadata
 }
+
+// export interface StoreDetail {
+//   id: string
+//   store_name: string
+//   business_name: string
+//   description: string
+//   store_domain: string
+//   store_type: StoreType
+//   store_online: boolean
+//   store_verified: boolean
+//   kyb_verified: boolean
+//   store_settings: StoreSettings
+//   contact_info: ContactInfo
+//   currency: Currency
+//   locations: StoreLocation[]
+//   store_rating: number
+//   product_categories: string[]
+//   service_categories: string[]
+//   pricing_plan: number
+//   available_modules: string[]
+//   plan_limits: PlanLimits
+//   metadata: Metadata
+// }
 
 export interface StoreSettings {
   icon_url: string

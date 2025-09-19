@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
-import * as SecureStore from "expo-secure-store";
-import { logoutUser } from "./auth";
+import { getAccessToken, logoutUser } from "./auth";
 
 // Set from app config or .env
 const apiUrl = process.env.EXPO_PUBLIC_API_URL as string;
@@ -27,14 +26,7 @@ export const parseJwt = (token: string) => {
   }
 };
 
-const getAccessToken = async (): Promise<string | null> => {
-  try {
-    return await SecureStore.getItemAsync("accessToken");
-  } catch (e) {
-    console.error("Error getting token", e);
-    return null;
-  }
-};
+
 
 function handleError(error: any): never {
   const responseStatus = error?.response?.status;
@@ -73,6 +65,8 @@ async function post(url: string, data: any = {}, isFile = false): Promise<any> {
       ? { "Content-Type": "multipart/form-data" }
       : { "Content-Type": "application/json" }),
   };
+
+  console.log('POST', token)
 
   try {
     const response: AxiosResponse = await axiosInstance.post(

@@ -1,3 +1,4 @@
+import { Metadata } from './common'
 import { ProductType } from './product'
 
 export interface CartState {
@@ -16,6 +17,8 @@ export interface CartItem {
   sku: string
   selling_price: number
   max_retail_price: number
+  tax_rate: number
+  tax_amount: number
   quantity: number
   total: number
   booking_required: boolean
@@ -23,17 +26,18 @@ export interface CartItem {
 }
 
 export interface StoreCart {
+  id: string
   store_id: string
   store_name: string
   store_domain: string
+  location_id: string
+  location_name: string
   items: CartItem[]
+  total_items: number
   sub_total: number
-  tax_rate: number
-  tax_amount: number
-  delivery_charge: number
-  discount_rate: number
-  discount_amount: number
+  total_tax_amount: number
   total: number
+  metadata: Metadata
 }
 
 export interface CustomerCart {
@@ -43,6 +47,7 @@ export interface CustomerCart {
   total_stores: number
   total_items: number
   total_amount: number
+  metadata: Metadata
 }
 
 // API Request types (matching backend exactly)
@@ -50,6 +55,7 @@ export interface AddToCartRequest {
   product_id: string
   product_option_id?: string
   quantity: number
+  location_id: string
 }
 
 export interface UpdateCartItemRequest {
@@ -63,17 +69,19 @@ export interface RemoveFromCartRequest {
 
 export interface ClearStoreCartRequest {
   store_id: string
+  location_id: string
 }
 
-// Simplified UI Helper types (no storeId needed)
 export interface AddToCartPayload {
   productId: string
   productOptionId?: string
   quantity: number
+  locationId: string // Add location ID
 }
 
 export interface UpdateCartPayload {
   productId: string
   productOptionId?: string
   quantity: number
+  locationId: string
 }

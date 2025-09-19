@@ -1,3 +1,7 @@
+import AppInit from '@/components/AppInit';
+import { hydrateTheme } from '@/redux/slice/themeSlice';
+import { RootState, store } from '@/redux/store';
+import { darkTheme, lightTheme } from '@/theme/theme';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack } from 'expo-router';
@@ -7,10 +11,6 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider, useDispatch, useSelector } from 'react-redux';
-
-import { hydrateTheme } from '@/redux/slice/themeSlice';
-import { RootState, store } from '@/redux/store';
-import { darkTheme, lightTheme } from '@/theme/theme';
 
 // -------------------
 //  Inner UI - This is the main APP/UI setup part.
@@ -34,17 +34,20 @@ function RootLayoutInner() {
             icon: (props) => <MaterialCommunityIcons {...props} />,
           }}
         >
+          <AppInit />
           <Stack
             screenOptions={{
-            headerTitle: "Shopap",
-            headerStyle: { backgroundColor: theme.colors.surface },
-            headerTintColor: theme.colors.primary,
-          }}
+              headerTitle: "Shopap",
+              headerStyle: { backgroundColor: theme.colors.surface },
+              headerTintColor: theme.colors.primary,
+            }}
           >
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="+not-found" />
             <Stack.Screen name='select-location' />
-            <Stack.Screen name="store/[id]" />
+            <Stack.Screen name="store/[domain]" />
+            <Stack.Screen name='store/[domain]/product' />
+            <Stack.Screen name='auth-screen' options={{ headerShown: false }} />
           </Stack>
         </PaperProvider>
       </SafeAreaProvider>

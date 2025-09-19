@@ -3,8 +3,9 @@ import { StyleProp, ViewStyle } from 'react-native';
 import { Button, ButtonProps } from 'react-native-paper';
 import { IconName } from '../../constants/icons';
 import { useAppTheme } from '../../hooks/useAppTheme';
+import { AppIcon } from './AppIcon';
 
-type ButtonSize = 'small' | 'medium' | 'large';
+type ButtonSize = 'SMALL' | 'MEDIUM' | 'LARGE';
 
 interface AppButtonProps extends Omit<ButtonProps, 'icon'> {
   size?: ButtonSize;
@@ -16,26 +17,26 @@ interface AppButtonProps extends Omit<ButtonProps, 'icon'> {
   style?: StyleProp<ViewStyle>;
 }
 
-export const AppButton: React.FC<AppButtonProps> = ({ 
-  mode = 'contained', 
-  size = 'medium',
-  style, 
+export const AppButton: React.FC<AppButtonProps> = ({
+  mode = 'contained',
+  size = 'MEDIUM',
+  style,
   children,
   icon,
-  ...props 
+  ...props
 }) => {
   const theme = useAppTheme();
-  
+
   const buttonStyles = {
-    small: { 
+    SMALL: {
       paddingVertical: 4,
       minHeight: 32,
     },
-    medium: { 
+    MEDIUM: {
       paddingVertical: theme.spacing.sm,
       minHeight: 40,
     },
-    large: { 
+    LARGE: {
       paddingVertical: theme.spacing.md,
       minHeight: 48,
     },
@@ -44,9 +45,9 @@ export const AppButton: React.FC<AppButtonProps> = ({
   return (
     <Button
       mode={mode}
-      icon={icon}
+      icon={icon ? ({ color }) => <AppIcon name={icon} color={color} size={size} /> : undefined}
       style={[
-        { marginVertical: theme.spacing.xs },
+        { marginVertical: theme.spacing.xs, borderRadius: theme.roundness, },
         buttonStyles[size],
         style
       ]}

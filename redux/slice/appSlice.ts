@@ -1,37 +1,43 @@
-import { AppState, Location } from '@/types/app'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+// redux/slice/appSlice.ts
+import { AppState, DeviceInfo, Location } from "@/types/app";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export const initialState: AppState = {
   isLoading: false,
-  location: undefined,
-  browser: undefined,
-}
+  location: Location | null,
+  device: DeviceInfo | null,
+};
 
 const appSlice = createSlice({
-  name: 'app',
+  name: "app",
   initialState,
   reducers: {
     setLoading(state, action: PayloadAction<boolean>) {
-      state.isLoading = action.payload
+      state.isLoading = action.payload;
     },
     setLocation(state, action: PayloadAction<Location | undefined>) {
-      state.location = action.payload
+      state.location = action.payload;
     },
-    setBrowser(state, action: PayloadAction<{ name: string; version: string; os: string }>) {
-      state.browser = action.payload
+    setDevice(
+      state,
+      action: PayloadAction<DeviceInfo | undefined>
+    ) {
+      state.device = action.payload;
     },
     resetApp(state) {
-      return { ...state, ...initialState }
+      return { ...state, ...initialState };
     },
   },
-})
+});
 
-export const { setLoading, setLocation, setBrowser, resetApp } = appSlice.actions
+export const { setLoading, setLocation, setDevice, resetApp } =
+  appSlice.actions;
 
-export default appSlice.reducer
+export default appSlice.reducer;
 
 export const selectors = {
   loadingSelector: (state: { app: AppState }) => state.app.isLoading,
   locationSelector: (state: { app: AppState }) => state.app.location,
-  browserSelector: (state: { app: AppState }) => state.app.browser,
-}
+  deviceSelector: (state: { app: AppState }) => state.app.device,
+};
+

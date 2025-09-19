@@ -1,128 +1,92 @@
 import { useAppTheme } from "@/hooks/useAppTheme";
-import React from "react";
-import { FlatList, Image, View } from "react-native";
-import { Button, Card, Chip, Text } from "react-native-paper";
-import ProductSectionSkeleton from "./Skeleton/ProductSectionSkeleton";
-
-type Product = {
-  id: string;
-  name: string;
-  images: string[];
-  selling_price: number;
-  max_retail_price: number;
-  discount_percent: number;
-};
+import api from "@/lib/api";
+import { Product } from "@/types/product";
+import { useRouter } from "expo-router";
+import React, { useEffect, useState } from "react";
+import { FlatList, View } from "react-native";
+import { ActivityIndicator, Button, Text } from "react-native-paper";
+import ProductCard from "../Product/ProductCard";
 
 type Props = {
-  title: string,
-  products: Product[];
-  loading?:boolean;
+    storeDomain: string;
 };
 
+interface ProductsResponse {
+    products: Product[];
+    total: number;
+}
 
+export default function AllProductsSection({ storeDomain }: Props) {
+    const theme = useAppTheme();
+    const router = useRouter();
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [total, setTotal] = useState(0);
 
-export default function ProductSection({title, products, loading}:Props) {
-  const theme = useAppTheme();
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                setLoading(true);
+                const response: ProductsResponse = await api.get(
+                    `/store/${storeDomain}/products?limit=8&page=1`
+                );
+                setProducts(response.products || []);
+                setTotal(response.total || 0);
+            } catch (error) {
+                console.error("Failed to fetch products:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-  
-  if(loading) return (
-      <ProductSectionSkeleton />
-  )
+        fetchProducts();
+    }, [storeDomain]);
 
-  return (
-    <View style={{ marginTop: theme.spacing.lg }}>
-      <Text
-        style={{
-          fontSize: 16,
-          fontWeight: "bold",
-          paddingHorizontal: theme.spacing.md,
-          marginBottom: theme.spacing.sm,
-        }}
-      >
-        {title}
-      </Text>
+    if (loading) {
+        return (
+            <View style={{ padding: theme.spacing.md, alignItems: "center" }}>
+                <ActivityIndicator animating size="large" />
+            </View>
+        );
+    }
 
-      <FlatList
-        data={products}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ padding: theme.spacing.md }}
-        renderItem={({ item }) => (
-          <Card
-            style={{
-              marginRight: theme.spacing.md,
-              borderRadius: theme.roundness,
-              overflow: "hidden",
-              width: 180,
-            }}
-          >
-            {/* Product Image with Discount Chip */}
-            <View style={{ position: "relative" }}>
-              <Image
-                source={{ uri: item.images[0] }}
+    if (products.length === 0) {
+        return null;
+    }
+
+    return (
+        <View style={{ marginTop: theme.spacing.lg, paddingHorizontal: theme.spacing.md }}>
+            {/* Header */}
+            <View
                 style={{
-                  width: "100%",
-                  height: 120,
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: theme.spacing.md,
                 }}
-              />
-              {item.discount_percent > 0 && (
-                <Chip
-                  style={{
-                    position: "absolute",
-                    top: 8,
-                    left: 8,
-                    backgroundColor: theme.colors.primary + "dd",
-                  }}
-                  textStyle={{ color: "white", fontSize: 12 }}
+            >
+                <Text style={{ fontSize: 18, fontWeight: "600" }}>All Products</Text>
+                <Button
+                    mode="contained"
+                    onPress={() => router.push(`/store/${storeDomain}/product`)}
                 >
-                  {item.discount_percent}% OFF
-                </Chip>
-              )}
+                    View All {total > 8 ? `(${total})` : ""}
+                </Button>
             </View>
 
-            {/* Info Section */}
-            <View style={{ padding: theme.spacing.sm }}>
-              <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                {item.name}
-              </Text>
-              <View style={{ flexDirection: "row", alignItems: "center" }}>
-                <Text
-                  style={{
-                    fontSize: 14,
-                    fontWeight: "bold",
-                    color: theme.colors.primary,
-                    marginRight: theme.spacing.xs,
-                  }}
-                >
-                  ₹{item.selling_price}
-                </Text>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    textDecorationLine: "line-through",
-                    color: theme.colors.onSurfaceDisabled,
-                  }}
-                >
-                  ₹{item.max_retail_price}
-                </Text>
-              </View>
-
-              <Button
-                mode="contained"
-                style={{
-                  marginTop: theme.spacing.sm,
-                  borderRadius: theme.roundness,
-                }}
-                onPress={() => console.log("Add to cart", item.id)}
-              >
-                Add to Cart
-              </Button>
-            </View>
-          </Card>
-        )}
-      />  
-      
-    </View>
-  );
+            {/* Products Grid */}
+            <FlatList
+                data={products.slice(0, 8)}
+                keyExtractor={(item) => item.id}
+                numColumns={2}
+                columnWrapperStyle={{ justifyContent: "space-between" }}
+                ItemSeparatorComponent={() => <View style={{ height: theme.spacing.md }} />}
+                renderItem={({ item }) => (
+                    <View style={{ flex: 1, marginHorizontal: 4 }}>
+                        <ProductCard storeUrl={storeDomain} product={item} />
+                    </View>
+                )}
+            />
+        </View>
+    );
 }

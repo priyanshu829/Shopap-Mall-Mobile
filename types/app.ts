@@ -20,18 +20,13 @@ export const DEFAULT_CURRENCY: Currency = {
   thousand_separator: ',',
 }
 
-export interface AppState {
-  isLoading: boolean
-  location: Location | undefined
-  browser: { name: string; version: string; os: string } | undefined
-}
 
 export interface Location {
   formattedAddress: string
   pincode?: string
   lat: number
   lng: number
-  accuracy: number
+  accuracy: number | null
 }
 
 export interface LocationDetail {
@@ -57,4 +52,17 @@ export interface LocationDetail {
     open_now?: boolean
     weekday_text?: string[]
   }
+}
+
+export interface DeviceInfo {
+  brand: string;
+  model: string;
+  os: string;
+  osVersion: string;
+}
+
+export interface AppState {
+  isLoading: boolean;
+  location?: Location;
+  device?: DeviceInfo;
 }

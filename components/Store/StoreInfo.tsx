@@ -1,6 +1,6 @@
 import { AppIcon } from "@/components/common";
 import { useAppTheme } from "@/hooks/useAppTheme";
-import { StoreDetailsResponse } from "@/types/store";
+import { StoreDetail } from "@/types/store";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Linking, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -9,13 +9,11 @@ import StoreInfoSkeleton from "./Skeleton/storeInfoSkeleton";
 
 
 interface Props {
-  store: StoreDetailsResponse;
+  store: StoreDetail;
   selectedLocationId: string | null;
   onLocationChange: (locationId: string) => void;
   loading?: boolean;
 }
-
-
 
 
 
@@ -58,7 +56,7 @@ export default function StoreInfo({ loading, store, selectedLocationId, onLocati
     router.push(`/store/${store.store_domain}/product`);
   };
 
-  if(loading) return <StoreInfoSkeleton/>
+  if (loading) return <StoreInfoSkeleton />
 
   return (
     <Surface style={[styles.container, { backgroundColor: theme.colors.surface }]} elevation={2}>
@@ -252,9 +250,8 @@ export default function StoreInfo({ loading, store, selectedLocationId, onLocati
               borderColor: store.store_verified
                 ? theme.utilityColors.verified
                 : theme.utilityColors.notVerified,
-              backgroundColor: `${
-                store.store_verified ? theme.utilityColors.verified : theme.utilityColors.notVerified
-              }20`,
+              backgroundColor: `${store.store_verified ? theme.utilityColors.verified : theme.utilityColors.notVerified
+                }20`,
             }}
             textStyle={{
               color: store.store_verified
@@ -278,9 +275,8 @@ export default function StoreInfo({ loading, store, selectedLocationId, onLocati
               borderColor: store.store_online
                 ? theme.utilityColors.online
                 : theme.utilityColors.offline,
-              backgroundColor: `${
-                store.store_online ? theme.utilityColors.online : theme.utilityColors.offline
-              }20`,
+              backgroundColor: `${store.store_online ? theme.utilityColors.online : theme.utilityColors.offline
+                }20`,
             }}
             textStyle={{
               color: store.store_online
@@ -295,14 +291,14 @@ export default function StoreInfo({ loading, store, selectedLocationId, onLocati
         {/* Actions */}
         <View style={{ flexDirection: "row" }}>
           <IconButton
-            icon={({size}) => <AppIcon name="STORE" size={size} color={theme.colors.onPrimary} />}
+            icon={({ size }) => <AppIcon name="STORE" size={size} color={theme.colors.onPrimary} />}
             onPress={handleBrowseProducts}
             style={styles.actionIcon}
             containerColor={theme.colors.onBackground}
           />
           {store.contact_info?.whatsapp && (
             <IconButton
-              icon={({size}) => <AppIcon name="WHATSAPP" size={size} color={theme.colors.onPrimary} />}
+              icon={({ size }) => <AppIcon name="WHATSAPP" size={size} color={theme.colors.onPrimary} />}
               onPress={handleWhatsAppClick}
               style={styles.actionIcon}
               containerColor={theme.colors.onBackground}
@@ -310,7 +306,7 @@ export default function StoreInfo({ loading, store, selectedLocationId, onLocati
           )}
           {selectedLocation && (
             <IconButton
-              icon={({size}) => <AppIcon name="LOCATION" size={size} color={theme.colors.onPrimary} />}
+              icon={({ size }) => <AppIcon name="LOCATION" size={size} color={theme.colors.onPrimary} />}
               onPress={handleViewOnMap}
               style={styles.actionIcon}
               containerColor={theme.colors.onBackground}

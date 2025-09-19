@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/hooks/useAppTheme";
-import { StoreDetailsResponse } from "@/types/store";
+import { StoreDetail } from "@/types/store";
 import React from "react";
 import { Dimensions, Image, StyleSheet, View } from "react-native";
 import { Surface } from "react-native-paper";
@@ -7,7 +7,7 @@ import Carousel from "react-native-reanimated-carousel";
 import StoreHeaderSkeleton from "./Skeleton/StoreHeaderSkeleton";
 
 interface Props {
-  store?: StoreDetailsResponse; // optional so skeleton can show
+  store?: StoreDetail; // optional so skeleton can show
   loading?: boolean;
 }
 
