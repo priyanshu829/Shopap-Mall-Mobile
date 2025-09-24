@@ -4,7 +4,7 @@
     "slug": "test-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/shopap-icon.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "shopap-mall",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,7 +13,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/shopap-icon.png",
+        "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
@@ -34,14 +34,22 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/shopap-icon.png",
+          "image": "./assets/images/icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
       ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
+          "recordAudioAndroid": true
+        }
+      ],
       "expo-secure-store",
-      "expo-maps"
+      "expo-maps",
+      "expo-barcode-scanner"
     ],
     "experiments": {
       "typedRoutes": true

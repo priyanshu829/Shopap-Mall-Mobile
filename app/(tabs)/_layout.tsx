@@ -3,7 +3,7 @@ import { BadgeIcon } from '@/components/common/BadgeIcon';
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { Tabs } from 'expo-router';
 import { useState } from 'react';
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { IconButton, Text } from 'react-native-paper';
 import Sidebar from '../../components/Sidebar'; // we will create this
 
@@ -101,7 +101,8 @@ export default function TabLayout() {
               color: theme.colors.onPrimary, // title color on primary
             },
             tabBarButton: (props) => (
-              <View
+              <TouchableOpacity
+                {...props} // important: this passes onPress and other handlers
                 style={{
                   backgroundColor: theme.colors.primary,
                   borderRadius: theme.roundness,
@@ -109,10 +110,11 @@ export default function TabLayout() {
                   marginHorizontal: spacing.sm,
                   alignItems: 'center',
                   justifyContent: 'center',
+                  ...props.style, // merge default styles
                 }}
               >
                 {props.children}
-              </View>
+              </TouchableOpacity>
             ),
           }}
         />
