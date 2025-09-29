@@ -26,10 +26,8 @@ export default function StoreDetail() {
   useEffect(() => {
     const location = searchParams.location;
     if (location) {
-      // ✅ Update Redux state just like on web
       handleLocationChange(location);
 
-      // ✅ Clean up the URL to remove location query param
       const { location: _omit, ...rest } = searchParams;
       const query = Object.entries(rest)
         .map(([k, v]) => `${k}=${v}`)

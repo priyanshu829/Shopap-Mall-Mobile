@@ -191,11 +191,11 @@ export default function CheckoutScreen() {
             };
 
             const response = await api.post("/order", orderData);
-            if (response.id) {
+            if (response.order_id) {
                 setOrderPlaced(true);
                 orderPlacedRef.current = true;
 
-                router.push("/protected/orders");
+                router.replace("/protected/orders");
 
                 setTimeout(() => {
                     fetchCart();

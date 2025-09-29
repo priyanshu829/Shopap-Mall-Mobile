@@ -14,9 +14,10 @@ import ProductOptionsDrawer from "./ProductOptionsDrawer";
 type Props = {
   product: Product;
   storeUrl: string;
+  horizontalList?: boolean;
 };
 
-export default function ProductCard({ product, storeUrl }: Props) {
+export default function ProductCard({ product, storeUrl, horizontalList }: Props) {
   const theme = useAppTheme();
   const router = useRouter();
   const { selectedLocationId } = useStore();
@@ -134,7 +135,8 @@ export default function ProductCard({ product, storeUrl }: Props) {
           borderRadius: theme.roundness,
           overflow: "hidden",
           flex: 1,
-          width: 180,
+          // width: horizontalList ? 180 : "auto",
+          maxWidth: 180,
           flexDirection: "column",
           justifyContent: "space-between",
         }}

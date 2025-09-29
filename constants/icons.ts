@@ -17,6 +17,7 @@ export const ICONS = {
   SAVE: 'content-save',
   SEARCH: 'magnify',
   FILTER: 'filter-outline',
+  SORT: 'sort',
   REFRESH: 'refresh',
   TOGGLE_THEME: 'theme-light-dark',
   SUN_ICON: 'white-balance-sunny',

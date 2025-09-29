@@ -130,7 +130,9 @@ export default function ProductSections({ store }: Props) {
                 contentContainerStyle={{ paddingHorizontal: theme.spacing.md }}
                 ItemSeparatorComponent={() => <View style={{ width: theme.spacing.md }} />}
                 renderItem={({ item }) => (
-                  <ProductCard storeUrl={domain} product={item} />
+                  <View style={{ width: 180 }}>
+                    <ProductCard storeUrl={domain} product={item} horizontalList={true} />
+                  </View>
                 )}
               />
             ) : (

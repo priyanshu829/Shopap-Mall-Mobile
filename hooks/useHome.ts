@@ -208,6 +208,28 @@ export function useHomeLogic() {
     ].filter(Boolean).length
 
 
+    // Add refresh functions
+    const refetchStores = useCallback(async () => {
+        try {
+            setLoading(true);
+            // Re-fetch stores with current filters
+            await fetchStores(filters);
+        } catch (error) {
+            console.error('Failed to refetch stores:', error);
+        } finally {
+            setLoading(false);
+        }
+    }, [filters]);
+
+    const refetchCategories = useCallback(async () => {
+        try {
+            // Re-fetch categories
+            await fetchCategories();
+        } catch (error) {
+            console.error('Failed to refetch categories:', error);
+        }
+    }, []);
+
     return {
         stores,
         categories,
@@ -219,5 +241,7 @@ export function useHomeLogic() {
         handleClearFilters,
         loadMoreStores,
         activeFiltersCount,
+        refetchStores,
+        refetchCategories,
     }
 }

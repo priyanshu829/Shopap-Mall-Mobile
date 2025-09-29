@@ -9,8 +9,8 @@ import { cartSelectors } from '@/redux/slice/cartSlice';
 import { RootState } from '@/redux/store';
 import { CartItem as CartItemType, StoreCart } from '@/types/cart';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
 export default function CartScreen() {
@@ -18,6 +18,7 @@ export default function CartScreen() {
   const theme = useAppTheme()
   const [selectedStore, setSelectedStore] = useState<StoreCart | null>(null)
   const [drawerVisible, setDrawerVisible] = useState(false)
+  const [refreshing, setRefreshing] = useState(false) // Pull-to-refresh state
 
   // Redux selectors
   const cart = useSelector(cartSelectors.selectCart)
@@ -34,7 +35,6 @@ export default function CartScreen() {
     }
   }, [isAuthenticated, fetchCart])
 
-
   // Update selectedStore when cart changes to fix the drawer update issue
   useEffect(() => {
     if (selectedStore && cart) {
@@ -50,6 +50,20 @@ export default function CartScreen() {
       }
     }
   }, [cart, selectedStore])
+
+  // Pull-to-refresh handler
+  const onRefresh = useCallback(async () => {
+    if (!isAuthenticated) return;
+
+    setRefreshing(true);
+    try {
+      await fetchCart();
+    } catch (error) {
+      console.error('Failed to refresh cart:', error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [isAuthenticated, fetchCart]);
 
   const handleUpdateQuantity = async (item: CartItemType, newQuantity: number) => {
     if (newQuantity < 1) {
@@ -88,18 +102,15 @@ export default function CartScreen() {
     }
   }
 
-
   const handleStoreClick = (storeCart: StoreCart) => {
     setSelectedStore(storeCart)
     setDrawerVisible(true)
   }
 
-
   const handleCheckoutStore = (storeId: string, locationId: string) => {
     setDrawerVisible(false)
     router.push(`/protected/checkout?store=${storeId}&location=${locationId}`)
   }
-
 
   const handleContinueShopping = () => {
     router.push('/')
@@ -119,7 +130,19 @@ export default function CartScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-      <ScrollView contentContainerStyle={{ padding: 16, backgroundColor: theme.colors.background }}>
+      <ScrollView
+        contentContainerStyle={{ padding: 16, backgroundColor: theme.colors.background }}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[theme.colors.primary]} // Android
+            tintColor={theme.colors.primary} // iOS
+            title="Pull to refresh cart"
+            titleColor={theme.colors.onBackground}
+          />
+        }
+      >
         {!hasItems ? (
           <EmptyCart onContinueShopping={handleContinueShopping} />
         ) : (
@@ -136,8 +159,8 @@ export default function CartScreen() {
             ))}
           </View>
         )}
-
       </ScrollView>
+
       <StoreCartDrawer
         visible={drawerVisible}
         storeCart={selectedStore}

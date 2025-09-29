@@ -221,7 +221,7 @@ export default function ProductsPage() {
           style={{ flex: 1 }}
         />
         <IconButton icon={({ color, size }) => (
-          <AppIcon name={"FILTER"} size={size} color={theme.colors.primary} />
+          <AppIcon name={"FILTER"} size={size} color={theme.colors.primary}  />
         )}
           onPress={() => setFilterDrawerVisible(true)} />
       </View>

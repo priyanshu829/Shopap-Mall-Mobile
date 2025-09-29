@@ -36,16 +36,11 @@ export default function ScanQRScreen() {
       const search = urlObj.search;
       const fullPath = pathname + search;
 
-      console.log('Extracted path:', fullPath);
-
-      // Navigate to the extracted path within your app
-      // router.push(fullPath);
       router.push({
         pathname: fullPath,
         params: {},
         modal: false // if using modal config
       });
-      // replaces current route
 
 
       showSnackbar(`Navigating to: ${fullPath}`);
@@ -85,8 +80,6 @@ export default function ScanQRScreen() {
 
   const handleBarCodeScanned = ({ data }: { data: string }) => {
     if (!isScanning) return;
-
-    console.log('Scanned data:', data);
 
     // Stop scanning immediately
     setIsScanning(false);
@@ -181,53 +174,52 @@ export default function ScanQRScreen() {
         barcodeScannerSettings={{
           barcodeTypes: ['qr'],
         }}
-      >
-        {/* Dark overlay */}
-        <View style={styles.overlay} />
+      />
+      {/* Dark overlay */}
 
-        {/* Scanning frame */}
-        <View style={styles.scanningFrame}>
-          <View style={styles.scanningBox}>
-            {/* Corner indicators */}
-            <View style={[styles.corner, styles.topLeft]} />
-            <View style={[styles.corner, styles.topRight]} />
-            <View style={[styles.corner, styles.bottomLeft]} />
-            <View style={[styles.corner, styles.bottomRight]} />
 
-            {/* Scanning line animation */}
-            <View style={styles.scanningLine} />
-          </View>
+      {/* Scanning frame */}
+      <View style={styles.scanningFrame}>
+        <View style={styles.scanningBox}>
+          {/* Corner indicators */}
+          <View style={[styles.corner, styles.topLeft]} />
+          <View style={[styles.corner, styles.topRight]} />
+          <View style={[styles.corner, styles.bottomLeft]} />
+          <View style={[styles.corner, styles.bottomRight]} />
+
+          {/* Scanning line animation */}
+          <View style={styles.scanningLine} />
         </View>
+      </View>
 
-        {/* Instructions */}
-        <View style={styles.instructionsContainer}>
-          <Card style={styles.instructionsCard}>
-            <Card.Content style={styles.instructionsContent}>
-              <Text variant="bodyLarge" style={styles.instructionsText}>
-                Position the QR code within the frame
-              </Text>
-              <Text variant="bodySmall" style={[styles.instructionsText, { marginTop: 4, opacity: 0.8 }]}>
-                URLs will redirect automatically
-              </Text>
-            </Card.Content>
-          </Card>
-        </View>
+      {/* Instructions */}
+      <View style={styles.instructionsContainer}>
+        <Card style={styles.instructionsCard}>
+          <Card.Content style={styles.instructionsContent}>
+            <Text variant="bodyLarge" style={styles.instructionsText}>
+              Position the QR code within the frame
+            </Text>
+            <Text variant="bodySmall" style={[styles.instructionsText, { marginTop: 4, opacity: 0.8 }]}>
+              URLs will redirect automatically
+            </Text>
+          </Card.Content>
+        </Card>
+      </View>
 
-        {/* Stop button */}
-        <View style={styles.stopButtonContainer}>
-          <Button
-            mode="contained"
-            onPress={stopScanning}
-            style={styles.stopButton}
-            contentStyle={styles.stopButtonContent}
-            labelStyle={styles.stopButtonLabel}
-            buttonColor={theme.colors.surface}
-            textColor={theme.colors.onSurface}
-          >
-            Stop Scanning
-          </Button>
-        </View>
-      </CameraView>
+      {/* Stop button */}
+      <View style={styles.stopButtonContainer}>
+        <Button
+          mode="contained"
+          onPress={stopScanning}
+          style={styles.stopButton}
+          contentStyle={styles.stopButtonContent}
+          labelStyle={styles.stopButtonLabel}
+          buttonColor={theme.colors.surface}
+          textColor={theme.colors.onSurface}
+        >
+          Stop Scanning
+        </Button>
+      </View>
     </View>
   );
 
@@ -291,155 +283,191 @@ export default function ScanQRScreen() {
   );
 }
 
+
 const createStyles = (theme: any) =>
   StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#000',
-    },
-    header: {
-      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-      elevation: 0,
-      shadowOpacity: 0,
-    },
-    headerTitle: {
-      color: '#fff',
-      fontSize: 18,
-      fontWeight: '600',
-    },
-    content: {
-      flex: 1,
-    },
-    centerContainer: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: theme.spacing.xl,
-      backgroundColor: '#000',
-    },
-    icon: {
-      marginBottom: theme.spacing.lg,
-    },
-    title: {
-      color: '#fff',
-      marginBottom: theme.spacing.md,
-      textAlign: 'center',
-    },
-    subtitle: {
-      color: '#ccc',
-      textAlign: 'center',
-      lineHeight: 24,
-      marginBottom: theme.spacing.xl,
-    },
-    startButton: {
-      borderRadius: theme.borderRadius.medium,
-      minWidth: 160,
-    },
-    buttonContent: {
-      height: 48,
-      paddingHorizontal: theme.spacing.xl,
-    },
-    buttonLabel: {
-      fontSize: 16,
-      fontWeight: '600',
-    },
-    cameraContainer: {
-      flex: 1,
-    },
-    camera: {
-      flex: 1,
-    },
-    overlay: {
-      ...StyleSheet.absoluteFillObject,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    scanningFrame: {
-      ...StyleSheet.absoluteFillObject,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    scanningBox: {
-      width: 280,
-      height: 280,
-      position: 'relative',
-    },
-    corner: {
-      position: 'absolute',
-      width: 40,
-      height: 40,
-      borderColor: theme.colors.primary,
-      borderWidth: 4,
-    },
-    topLeft: {
-      top: -2,
-      left: -2,
-      borderRightWidth: 0,
-      borderBottomWidth: 0,
-      borderTopLeftRadius: 16,
-    },
-    topRight: {
-      top: -2,
-      right: -2,
-      borderLeftWidth: 0,
-      borderBottomWidth: 0,
-      borderTopRightRadius: 16,
-    },
-    bottomLeft: {
-      bottom: -2,
-      left: -2,
-      borderRightWidth: 0,
-      borderTopWidth: 0,
-      borderBottomLeftRadius: 16,
-    },
-    bottomRight: {
-      bottom: -2,
-      right: -2,
-      borderLeftWidth: 0,
-      borderTopWidth: 0,
-      borderBottomRightRadius: 16,
-    },
-    scanningLine: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 2,
-      backgroundColor: theme.colors.primary,
-      opacity: 0.8,
-    },
-    instructionsContainer: {
-      position: 'absolute',
-      bottom: 140,
-      left: theme.spacing.md,
-      right: theme.spacing.md,
-    },
-    instructionsCard: {
-      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-      borderRadius: theme.borderRadius.large,
-    },
-    instructionsContent: {
-      paddingVertical: theme.spacing.md,
-    },
-    instructionsText: {
-      color: '#fff',
-      textAlign: 'center',
-    },
-    stopButtonContainer: {
-      position: 'absolute',
-      bottom: 40,
-      alignSelf: 'center',
-    },
-    stopButton: {
-      borderRadius: 24,
-    },
-    stopButtonContent: {
-      height: 48,
-      paddingHorizontal: theme.spacing.lg,
-    },
-    stopButtonLabel: {
-      fontWeight: '600',
-    },
-    snackbar: {
-      marginBottom: theme.spacing.md,
-    },
+    container: { flex: 1, backgroundColor: '#000' },
+    header: { backgroundColor: 'rgba(0, 0, 0, 0.8)', elevation: 0, shadowOpacity: 0 },
+    headerTitle: { color: '#fff', fontSize: 18, fontWeight: '600' },
+    content: { flex: 1 },
+    centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: theme.spacing.xl, backgroundColor: '#000' },
+    icon: { marginBottom: theme.spacing.lg },
+    title: { color: '#fff', marginBottom: theme.spacing.md, textAlign: 'center' },
+    subtitle: { color: '#ccc', textAlign: 'center', lineHeight: 24, marginBottom: theme.spacing.xl },
+    startButton: { borderRadius: theme.borderRadius.medium, minWidth: 160 },
+    buttonContent: { height: 48, paddingHorizontal: theme.spacing.xl },
+    buttonLabel: { fontSize: 16, fontWeight: '600' },
+    cameraContainer: { flex: 1 },
+    camera: { flex: 1 },
+    overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+    scanningFrame: { ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' },
+    scanningBox: { width: 280, height: 280, position: 'relative' },
+    corner: { position: 'absolute', width: 40, height: 40, borderColor: theme.colors.primary, borderWidth: 4 },
+    topLeft: { top: -2, left: -2, borderRightWidth: 0, borderBottomWidth: 0, borderTopLeftRadius: 16 },
+    topRight: { top: -2, right: -2, borderLeftWidth: 0, borderBottomWidth: 0, borderTopRightRadius: 16 },
+    bottomLeft: { bottom: -2, left: -2, borderRightWidth: 0, borderTopWidth: 0, borderBottomLeftRadius: 16 },
+    bottomRight: { bottom: -2, right: -2, borderLeftWidth: 0, borderTopWidth: 0, borderBottomRightRadius: 16 },
+    scanningLine: { position: 'absolute', top: 0, left: 0, right: 0, height: 2, backgroundColor: theme.colors.primary, opacity: 0.8 },
+    instructionsContainer: { position: 'absolute', bottom: 140, left: theme.spacing.md, right: theme.spacing.md },
+    instructionsCard: { backgroundColor: 'rgba(0, 0, 0, 0.8)', borderRadius: theme.borderRadius.large },
+    instructionsContent: { paddingVertical: theme.spacing.md },
+    instructionsText: { color: '#fff', textAlign: 'center' },
+    stopButtonContainer: { position: 'absolute', bottom: 40, alignSelf: 'center' },
+    stopButton: { borderRadius: 24 },
+    stopButtonContent: { height: 48, paddingHorizontal: theme.spacing.lg },
+    stopButtonLabel: { fontWeight: '600' },
+    snackbar: { marginBottom: theme.spacing.md },
   });
+
+// const createStyles = (theme: any) =>
+//   StyleSheet.create({
+//     container: {
+//       flex: 1,
+//       backgroundColor: '#000',
+//     },
+//     header: {
+//       backgroundColor: 'rgba(0, 0, 0, 0.8)',
+//       elevation: 0,
+//       shadowOpacity: 0,
+//     },
+//     headerTitle: {
+//       color: '#fff',
+//       fontSize: 18,
+//       fontWeight: '600',
+//     },
+//     content: {
+//       flex: 1,
+//     },
+//     centerContainer: {
+//       flex: 1,
+//       justifyContent: 'center',
+//       alignItems: 'center',
+//       paddingHorizontal: theme.spacing.xl,
+//       backgroundColor: '#000',
+//     },
+//     icon: {
+//       marginBottom: theme.spacing.lg,
+//     },
+//     title: {
+//       color: '#fff',
+//       marginBottom: theme.spacing.md,
+//       textAlign: 'center',
+//     },
+//     subtitle: {
+//       color: '#ccc',
+//       textAlign: 'center',
+//       lineHeight: 24,
+//       marginBottom: theme.spacing.xl,
+//     },
+//     startButton: {
+//       borderRadius: theme.borderRadius.medium,
+//       minWidth: 160,
+//     },
+//     buttonContent: {
+//       height: 48,
+//       paddingHorizontal: theme.spacing.xl,
+//     },
+//     buttonLabel: {
+//       fontSize: 16,
+//       fontWeight: '600',
+//     },
+//     cameraContainer: {
+//       flex: 1,
+//     },
+//     camera: {
+//       flex: 1,
+//     },
+//     overlay: {
+//       ...StyleSheet.absoluteFillObject,
+//       backgroundColor: 'rgba(0, 0, 0, 0.5)',
+//     },
+//     scanningFrame: {
+//       ...StyleSheet.absoluteFillObject,
+//       justifyContent: 'center',
+//       alignItems: 'center',
+//     },
+//     scanningBox: {
+//       width: 280,
+//       height: 280,
+//       position: 'relative',
+//     },
+//     corner: {
+//       position: 'absolute',
+//       width: 40,
+//       height: 40,
+//       borderColor: theme.colors.primary,
+//       borderWidth: 4,
+//     },
+//     topLeft: {
+//       top: -2,
+//       left: -2,
+//       borderRightWidth: 0,
+//       borderBottomWidth: 0,
+//       borderTopLeftRadius: 16,
+//     },
+//     topRight: {
+//       top: -2,
+//       right: -2,
+//       borderLeftWidth: 0,
+//       borderBottomWidth: 0,
+//       borderTopRightRadius: 16,
+//     },
+//     bottomLeft: {
+//       bottom: -2,
+//       left: -2,
+//       borderRightWidth: 0,
+//       borderTopWidth: 0,
+//       borderBottomLeftRadius: 16,
+//     },
+//     bottomRight: {
+//       bottom: -2,
+//       right: -2,
+//       borderLeftWidth: 0,
+//       borderTopWidth: 0,
+//       borderBottomRightRadius: 16,
+//     },
+//     scanningLine: {
+//       position: 'absolute',
+//       top: 0,
+//       left: 0,
+//       right: 0,
+//       height: 2,
+//       backgroundColor: theme.colors.primary,
+//       opacity: 0.8,
+//     },
+//     instructionsContainer: {
+//       position: 'absolute',
+//       bottom: 140,
+//       left: theme.spacing.md,
+//       right: theme.spacing.md,
+//     },
+//     instructionsCard: {
+//       backgroundColor: 'rgba(0, 0, 0, 0.8)',
+//       borderRadius: theme.borderRadius.large,
+//     },
+//     instructionsContent: {
+//       paddingVertical: theme.spacing.md,
+//     },
+//     instructionsText: {
+//       color: '#fff',
+//       textAlign: 'center',
+//     },
+//     stopButtonContainer: {
+//       position: 'absolute',
+//       bottom: 40,
+//       alignSelf: 'center',
+//     },
+//     stopButton: {
+//       borderRadius: 24,
+//     },
+//     stopButtonContent: {
+//       height: 48,
+//       paddingHorizontal: theme.spacing.lg,
+//     },
+//     stopButtonLabel: {
+//       fontWeight: '600',
+//     },
+//     snackbar: {
+//       marginBottom: theme.spacing.md,
+//     },
+//   });
